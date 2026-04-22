@@ -1,0 +1,289 @@
+.td-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Header slightly floating */
+.td-header {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.title {
+  font-size: 1.8rem;
+  color: #ffcc00;
+  margin: 0;
+}
+
+.score-board {
+  font-size: 1.2rem;
+  padding: 8px 16px;
+  background: white;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #ddd;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Map Path Rendering */
+.td-map-svg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.td-path-line {
+  fill: none;
+  stroke: #d4a373; /* Dirt road color */
+  stroke-width: 80;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 5px 0 #b07d4b);
+}
+.td-path-inner {
+  fill: none;
+  stroke: #e6b885;
+  stroke-width: 60;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Base (Carrot / Guardian) */
+.guardian-base {
+  position: absolute;
+  width: 160px;
+  height: 200px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end; /* Push avatar down to the base */
+  z-index: 10;
+}
+
+/* The platform he stands on */
+.guardian-pedestal {
+  position: absolute;
+  bottom: 0px;
+  width: 120px;
+  height: 45px;
+  background: radial-gradient(ellipse at center, #ffd54f 0%, #ff8f00 80%);
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 10px 0 #cc7a00, 0 15px 20px rgba(0,0,0,0.4), inset 0px 5px 10px rgba(255,255,255,0.8);
+  z-index: 1;
+}
+
+.guardian-avatar-group {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 25px; /* Stand on pedestal */
+  animation: float-breathe 3s ease-in-out infinite;
+}
+
+@keyframes float-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.05); }
+}
+
+.guardian-avatar-img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 15px rgba(0,0,0,0.5));
+  position: relative;
+  z-index: 4;
+}
+
+/* HP Bar for Guardian — sits above the character's head */
+.hp-bar-container {
+  width: 90px;
+  height: 14px;
+  background: #2b2b2b;
+  border-radius: 10px;
+  border: 3px solid #fff;
+  /* Positioned inside avatar-group, floating above the head */
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  z-index: 10;
+  overflow: hidden;
+}
+.hp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff1744, #ff5252);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.5);
+}
+
+.level-badge {
+  position: absolute;
+  bottom: -20px;
+  background: #ffcc00;
+  color: #fff;
+  font-weight: 900;
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 3px solid #fff;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 0 #cc7a00;
+  z-index: 6;
+  text-shadow: 1px 1px 0px rgba(0,0,0,0.3);
+}
+
+/* Tower Slots (Bins) */
+.tower-slot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 110px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  box-shadow: inset 0 -8px 0 rgba(0,0,0,0.15), 0 5px 15px rgba(0,0,0,0.2);
+  border: 4px solid rgba(255, 255, 255, 0.7);
+  transition: transform 0.2s, filter 0.2s;
+}
+.tower-slot.active {
+  transform: translate(-50%, -50%) scale(1.1);
+  filter: brightness(1.2) drop-shadow(0 0 10px rgba(255,255,255,0.8));
+}
+.bin-icon {
+  font-size: 2.5rem;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+}
+.bin-label {
+  color: white;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-shadow: 1px 1px 0px rgba(0,0,0,0.4);
+}
+
+/* Walking Trash/Monsters */
+.walking-trash {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+  z-index: 50;
+  transition: filter 0.2s;
+}
+.walking-trash:active {
+  cursor: grabbing;
+  filter: drop-shadow(0 15px 15px rgba(0,0,0,0.4)) scale(1.2);
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 30px;
+  max-width: 90%;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  border: 6px solid #ff5722;
+}
+.modal-title {
+  font-size: 1.8rem;
+  color: #ff5722;
+  margin-bottom: 10px;
+}
+.modal-tip {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.modal-btn {
+  background: #ff5722;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #e64a19;
+}
+.modal-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 #e64a19;
+}
+
+/* =========================================
+   Juicy Interactions & Feedback
+   ========================================= */
+
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-2px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+.screen-shake {
+  animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.floating-text {
+  position: absolute;
+  font-size: 2.5rem;
+  font-weight: 900;
+  pointer-events: none;
+  z-index: 9999;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.5), 0 0 10px rgba(255,255,255,0.8);
+  transform: translate(-50%, -50%);
+  -webkit-text-stroke: 1px white;
+}
+
+/* Glow Wobble for active bin dropzone */
+@keyframes bin-wobble {
+  0% { transform: translate(-50%, -50%) scale(1.15) rotate(-5deg); }
+  100% { transform: translate(-50%, -50%) scale(1.15) rotate(5deg); }
+}
+.tower-slot.active {
+  transform: translate(-50%, -50%) scale(1.15);
+  filter: brightness(1.3) drop-shadow(0 0 25px rgba(255, 255, 255, 1));
+  animation: bin-wobble 0.2s infinite alternate;
+  z-index: 60;
+}
